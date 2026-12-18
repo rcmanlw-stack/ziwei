@@ -8,13 +8,13 @@
 </head>
 <body>
 
-  <div class="toolbar">
-    <label>陽曆日期：</label>
+    <div class="toolbar">
+    <label>陽曆：</label>
     <input type="date" id="solarDate" value="1970-04-30">
     
     <label>時辰：</label>
     <select id="hourIdx">
-      <option value="0">子時 (23:00-01:00)</option>
+      <option value="0">早子 (00:00-01:00)</option>
       <option value="1">丑時 (01:00-03:00)</option>
       <option value="2">寅時 (03:00-05:00)</option>
       <option value="3" selected>卯時 (05:00-07:00)</option>
@@ -26,6 +26,7 @@
       <option value="9">酉時 (17:00-19:00)</option>
       <option value="10">戌時 (19:00-21:00)</option>
       <option value="11">亥時 (21:00-23:00)</option>
+      <option value="12">晚子 (23:00-24:00)</option>
     </select>
 
     <label>性別：</label>
@@ -34,8 +35,23 @@
       <option value="F">女</option>
     </select>
 
+    <!-- 新增：流派規則自訂選單 -->
+    <label>閏月：</label>
+    <select id="leapRule">
+      <option value="half" selected>15日後算下月</option>
+      <option value="current">全算本月(上月)</option>
+      <option value="next">全算下個月</option>
+    </select>
+
+    <label>晚子時：</label>
+    <select id="lateZiRule">
+      <option value="nextDay" selected>算隔日(換日)</option>
+      <option value="sameDay">算當日(不換日)</option>
+    </select>
+
     <button id="runBtn">排盤</button>
   </div>
+
 
   <div class="grid" id="board"></div>
 

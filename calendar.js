@@ -1,5 +1,4 @@
 const CalendarModule = {
-  // 將中文農曆月日（如「正月」、「廿五」、「初十」）轉為純數字
   parseChineseNum(str) {
     if (!str) return 1;
     const clean = str.replace(/[閏月日初]/g, '');
@@ -16,9 +15,14 @@ const CalendarModule = {
     return map[clean] || 1;
   },
 
-  solarToLunar(dateStr) {
+  // 新增 addOneDay 參數處理晚子時跨日
+  solarToLunar(dateStr, addOneDay = false) {
     const [y, m, d] = dateStr.split('-').map(Number);
     const date = new Date(y, m - 1, d, 12, 0, 0);
+    if (addOneDay) {
+      date.setDate(date.getDate() + 1);
+    }
+
     const fmt = new Intl.DateTimeFormat('zh-TW-u-ca-chinese', {
       year: 'numeric', month: 'numeric', day: 'numeric'
     });
@@ -37,6 +41,7 @@ const CalendarModule = {
 
     return {
       solarDate: dateStr,
+      isNextDayApplied: addOneDay,
       lunarYear,
       lunarMonth,
       lunarDay,

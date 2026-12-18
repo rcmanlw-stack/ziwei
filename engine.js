@@ -1,12 +1,25 @@
 const ZiWeiEngine = {
   mod12: (n) => ((n % 12) + 12) % 12,
 
-  generate(lunar, hourIdx, gender) {
-    const { lunarMonth, lunarDay, yearStemIdx, yearBranchIdx } = lunar;
+  generate(lunar, rawHourIdx, gender, leapRule = 'half') {
+    const { lunarMonth, lunarDay, yearStemIdx, yearBranchIdx, isLeap } = lunar;
+    
+    // 晚子時 (12) 在地支排盤上同樣使用子宮 (0)
+    const hourIdx = rawHourIdx === 12 ? 0 : rawHourIdx;
 
-    // 1. 定命宮與身宮
-    const mingIdx = this.mod12(2 + (lunarMonth - 1) - hourIdx);
-    const shenIdx = this.mod12(2 + (lunarMonth - 1) + hourIdx);
+    // 根據使用者選擇的閏月規則決定實際排盤月份
+    let effectiveMonth = lunarMonth;
+    if (isLeap) {
+      if (leapRule === 'next') {
+        effectiveMonth = (lunarMonth % 12) + 1;
+      } else if (leapRule === 'half' && lunarDay > 15) {
+        effectiveMonth = (lunarMonth % 12) + 1;
+      }
+    }
+
+    // 1. 定命宮與身宮（改用 effectiveMonth）
+    const mingIdx = this.mod12(2 + (effectiveMonth - 1) - hourIdx);
+    const shenIdx = this.mod12(2 + (effectiveMonth - 1) + hourIdx);
 
     // 2. 五虎遁定寅首與命宮天干
     const yinStem = ((yearStemIdx % 5) * 2 + 2) % 10;
@@ -16,7 +29,7 @@ const ZiWeiEngine = {
     const stemNum = Math.floor(mingStem / 2) + 1;
     const branchNum = [1, 1, 2, 2, 3, 3, 1, 1, 2, 2, 3, 3][mingIdx];
     const sum = (stemNum + branchNum - 1) % 5;
-    const ju = [3, 4, 2, 6, 5][sum]; // 對應木3、金4、水2、火6、土5
+    const ju = [3, 4, 2, 6, 5][sum];
 
     // 4. 陰陽男女與大限順逆
     const isYangYear = yearStemIdx % 2 === 0;
@@ -42,9 +55,9 @@ const ZiWeiEngine = {
     add(tianfuIdx + 4, '天相', 'major');add(tianfuIdx + 5, '天梁', 'major');
     add(tianfuIdx + 6, '七殺', 'major');add(tianfuIdx + 10, '破軍', 'major');
 
-    // 6. 安吉星與煞星
-    add(4 + (lunarMonth - 1), '左輔', 'lucky');
-    add(10 - (lunarMonth - 1), '右弼', 'lucky');
+    // 6. 安吉星與煞星（左輔、右弼同樣改用 effectiveMonth）
+    add(4 + (effectiveMonth - 1), '左輔', 'lucky');
+    add(10 - (effectiveMonth - 1), '右弼', 'lucky');
     add(10 - hourIdx, '文昌', 'lucky');
     add(4 + hourIdx, '文曲', 'lucky');
     add(Constants.KUI_MAP[yearStemIdx], '天魁', 'lucky');
