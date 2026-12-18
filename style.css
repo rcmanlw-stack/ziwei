@@ -518,3 +518,57 @@ body:not(.detailed) .shensha,
 body:not(.detailed) .xiaoxian {
   display: none;
 }
+
+/* 詳細分析全畫面面板（大字，長者友善） */
+.analysis-panel {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  background: #fdfbf7;
+  padding: 28px 24px calc(28px + env(safe-area-inset-bottom));
+}
+.analysis-panel.open { display: block; }
+.analysis-content {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.15rem;
+  line-height: 1.85;
+}
+.analysis-content h2 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 1.9rem;
+  margin: 0 0 8px;
+}
+.analysis-content h3 {
+  color: var(--primary);
+  font-size: 1.35rem;
+  margin: 26px 0 6px;
+  border-bottom: 2px solid #e3d5c3;
+  padding-bottom: 4px;
+}
+.analysis-content p { margin: 8px 0; }
+.analysis-meta { text-align: center; color: #666; }
+.analysis-note { color: #888; font-size: 0.95rem; margin-top: 28px; }
+.analysis-close-btn {
+  display: block;
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  max-width: 760px;
+  margin: 24px auto 0;
+  min-height: 68px;
+  font-size: 1.45rem;
+  font-weight: bold;
+  letter-spacing: 0.3em;
+  color: #fff;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+@media print {
+  .analysis-panel { display: none !important; }
+}

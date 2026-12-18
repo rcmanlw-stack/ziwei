@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'ziwei-pwa-';
-const CACHE_NAME = 'ziwei-pwa-v9';
+const CACHE_NAME = 'ziwei-pwa-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './engine.js',
   './interpret.js',
   './renderer.js',
+  './analysis.js',
   './app.js',
   './manifest.json',
   './icon-192.png'

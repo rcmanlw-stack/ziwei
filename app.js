@@ -209,3 +209,16 @@ try {
 } catch (e) {}
 detailLevelSelect.addEventListener('change', applyDetailLevel);
 applyDetailLevel();
+
+
+// 詳細分析面板
+const analysisPanel = document.getElementById('analysisPanel');
+document.querySelectorAll('.analysis-btn').forEach(b => b.addEventListener('click', () => {
+  if (!UIRenderer.currentData) return;
+  document.getElementById('analysisContent').innerHTML = AnalysisModule.generate(UIRenderer.currentData);
+  analysisPanel.classList.add('open');
+  analysisPanel.scrollTop = 0;
+}));
+document.getElementById('closeAnalysisBtn').addEventListener('click', () => {
+  analysisPanel.classList.remove('open');
+});
