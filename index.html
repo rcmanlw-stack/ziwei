@@ -13,7 +13,9 @@
 
 <body>
 
-  <div class="grid" id="board"></div>
+  <div class="board-wrap" id="boardWrap">
+    <div class="grid" id="board"></div>
+  </div>
 
   <div class="toolbar" id="settingsPanel" role="dialog" aria-label="設定">
     <h2 class="settings-title">設定</h2>
@@ -83,10 +85,16 @@
 
     <button id="runBtn">排盤</button>
     <button id="resetTodayBtn" type="button" style="background-color: #6c757d;">重設今天</button>
+    <button class="zoom-in-btn toolbar-zoom-btn" type="button">放大</button>
+    <button class="zoom-out-btn toolbar-zoom-btn" type="button">縮小</button>
     <button id="confirmSettingsBtn" class="settings-confirm-btn" type="button">確定</button>
   </div>
 
-  <button id="openSettingsBtn" class="settings-open-btn" type="button" aria-haspopup="dialog" aria-expanded="false">設定</button>
+  <div class="bottom-bar">
+    <button id="openSettingsBtn" class="settings-open-btn" type="button" aria-haspopup="dialog" aria-expanded="false">設定</button>
+    <button class="zoom-in-btn bottom-zoom-btn" type="button">放大</button>
+    <button class="zoom-out-btn bottom-zoom-btn" type="button">縮小</button>
+  </div>
 
   <script src="constants.js"></script>
   <script src="calendar.js"></script>

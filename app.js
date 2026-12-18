@@ -162,3 +162,30 @@ window.addEventListener('DOMContentLoaded', () => {
   toggleCalendarMode();
   runApp();
 });
+
+
+// 放大功能：四段倍率（1 / 1.4 / 1.8 / 2.2 倍），放大後可拖動捲動查看，倍率記住
+const ZOOM_LEVELS = [1, 1.4, 1.8, 2.2];
+let zoomIdx = 0;
+try {
+  const savedZoom = parseInt(localStorage.getItem('ziwei_zoom_idx'), 10);
+  if (savedZoom >= 0 && savedZoom < ZOOM_LEVELS.length) zoomIdx = savedZoom;
+} catch (e) {}
+function applyZoom() {
+  const board = document.getElementById('board');
+  const scale = ZOOM_LEVELS[zoomIdx];
+  board.style.zoom = scale;
+  // zoom 會壓縮版面尺寸，同時把寬高按倍率放大，命盤才會真的變大並可捲動
+  board.style.width = (scale * 100) + '%';
+  board.style.height = (scale * 100) + '%';
+  document.querySelectorAll('.zoom-in-btn').forEach(b => { b.disabled = zoomIdx >= ZOOM_LEVELS.length - 1; });
+  document.querySelectorAll('.zoom-out-btn').forEach(b => { b.disabled = zoomIdx <= 0; });
+  try { localStorage.setItem('ziwei_zoom_idx', String(zoomIdx)); } catch (e) {}
+}
+document.querySelectorAll('.zoom-in-btn').forEach(b => b.addEventListener('click', () => {
+  if (zoomIdx < ZOOM_LEVELS.length - 1) { zoomIdx++; applyZoom(); }
+}));
+document.querySelectorAll('.zoom-out-btn').forEach(b => b.addEventListener('click', () => {
+  if (zoomIdx > 0) { zoomIdx--; applyZoom(); }
+}));
+applyZoom();
