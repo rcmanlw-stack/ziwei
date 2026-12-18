@@ -59,7 +59,8 @@ const UIRenderer = {
       <p><b>農曆：</b>${data.lunar.lunarYearGanZhi}年 ${data.lunar.isLeap ? '閏' : ''}${data.lunar.lunarMonth}月${data.lunar.lunarDay}日${ganZhiTag}</p>
       <p><b>命局：</b>${data.yinYangLabel}・${data.juName} ｜ <b>命主：</b>${data.mingZhu} ｜ <b>身主：</b>${data.shenZhu}</p>
       
-      <p style="font-size:0.74rem;color:#666;">口徑：${yearRuleTag}｜四化採戊貪陰弼機・庚陽武陰同・壬梁紫左武</p>
+      <p style="font-size:0.74rem;color:#666;">口徑：${yearRuleTag}｜大限為虛歲｜亮度依《全書》｜四化採戊貪陰弼機・庚陽武陰同・壬梁紫左武</p>
+
       ${warnHtml}
       ${resetBtn}
       <div class="status-box" id="statusBox">

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'ziwei-pwa-';
-const CACHE_NAME = 'ziwei-pwa-v4';
+const CACHE_NAME = 'ziwei-pwa-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -11,9 +11,7 @@ const ASSETS = [
   './renderer.js',
   './app.js',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable.png'
+  './icon-192.png'
 ];
 
 self.addEventListener('install', (e) => {
@@ -41,7 +39,6 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        // 僅在狀態碼 200~299 (res.ok) 時寫入快取，防止快取 404/500 錯誤頁
         if (res && res.ok) {
           const resClone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, resClone));

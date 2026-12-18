@@ -78,6 +78,9 @@ body {
 .lucky { color: #1b5e20; }
 .bad { color: #555555; }
 
+.misc { color: #7a6a58; font-size: clamp(0.7rem, 1.15vw, 0.92rem); }
+.bright { font-weight: normal; font-size: 0.72em; color: #888888; margin-left: 1px; }
+
 .clickable-star:hover {
   background-color: #ffe8a1;
   text-decoration: underline;
@@ -274,7 +277,5 @@ body {
     border: 1px solid #666666 !important;
     background: #f9f9f9 !important;
   }
-.misc { color: #7a6a58; font-size: clamp(0.7rem, 1.15vw, 0.92rem); }
-.bright { font-weight: normal; font-size: 0.72em; color: #888; margin-left: 1px; }
 
 }
