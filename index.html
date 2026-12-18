@@ -15,13 +15,15 @@
 
   <div class="grid" id="board"></div>
 
-  <div class="toolbar">
+  <div class="toolbar" id="settingsPanel" role="dialog" aria-label="設定">
+    <h2 class="settings-title">設定</h2>
     <label>曆法：</label>
     <select id="calType">
       <option value="solar" selected>陽曆</option>
       <option value="lunar">農曆</option>
     </select>
 
+    <label class="date-label">日期：</label>
     <span id="solarGroup">
       <input type="date" id="solarDate">
     </span>
@@ -58,7 +60,7 @@
       <option value="F">女</option>
     </select>
 
-    <div style="flex-basis: 100%; height: 0;"></div>
+    <div class="toolbar-break" style="flex-basis: 100%; height: 0;"></div>
 
     <label>換年：</label>
     <select id="yearRule">
@@ -81,7 +83,10 @@
 
     <button id="runBtn">排盤</button>
     <button id="resetTodayBtn" type="button" style="background-color: #6c757d;">重設今天</button>
+    <button id="confirmSettingsBtn" class="settings-confirm-btn" type="button">確定</button>
   </div>
+
+  <button id="openSettingsBtn" class="settings-open-btn" type="button" aria-haspopup="dialog" aria-expanded="false">設定</button>
 
   <script src="constants.js"></script>
   <script src="calendar.js"></script>

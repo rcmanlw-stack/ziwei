@@ -279,3 +279,156 @@ body {
   }
 
 }
+
+/* =====================================================================
+ * 手機版長者友善設定：底部大「設定」掣 + 全畫面大字設定面板
+ * 桌面版維持原有工具列，設定掣與確定掣不顯示
+ * ===================================================================== */
+.settings-open-btn,
+.settings-confirm-btn,
+.settings-title,
+.date-label {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  /* 底部大設定掣（在版面流內，命盤自動縮小讓位，不遮擋） */
+  .settings-open-btn {
+    display: block;
+    flex-shrink: 0;
+    width: 100%;
+    min-height: 64px;
+    padding: 14px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 0.3em;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* 設定面板平時隱藏，命盤佔滿畫面 */
+  .toolbar {
+    display: none;
+  }
+
+  /* 點開後全畫面顯示，大字大掣，逐行排列 */
+  body.settings-open .toolbar {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow-y: auto;
+    align-content: start;
+    grid-template-columns: 5.2em 1fr;
+    gap: 18px 14px;
+    padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    border-radius: 0;
+    background: #fdfbf7;
+    box-shadow: none;
+  }
+
+  .settings-title {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+    font-size: 1.9rem;
+    text-align: center;
+    color: var(--primary);
+  }
+
+  .toolbar .toolbar-break {
+    display: none;
+  }
+
+  .toolbar label {
+    font-size: 1.3rem;
+    align-self: center;
+    white-space: nowrap;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+    min-height: 58px;
+    padding: 10px 12px;
+    font-size: 1.25rem;
+    border: 1.5px solid #999;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .date-label {
+    display: block;
+  }
+
+  #solarGroup,
+  #lunarGroup {
+    grid-column: 2;
+  }
+
+  /* 農曆年/月/日/閏月在同一格內換行排列 */
+  #lunarGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 1.3rem;
+  }
+  #lunarGroup #lunarYear {
+    width: 6.5em !important;
+    flex: 1 1 6.5em;
+  }
+  #lunarGroup #lunarMonth,
+  #lunarGroup #lunarDay {
+    width: auto;
+    flex: 1 1 5em;
+  }
+  #lunarGroup label {
+    font-size: 1.3rem !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #lunarGroup #isLeapMonth {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+  }
+
+  /* 設定即時生效，手機版不需要「排盤」掣，減少混淆 */
+  #runBtn {
+    display: none;
+  }
+
+  #resetTodayBtn {
+    grid-column: 1 / -1;
+    min-height: 58px;
+    font-size: 1.25rem;
+    border-radius: 10px;
+  }
+
+  .settings-confirm-btn {
+    display: block;
+    grid-column: 1 / -1;
+    position: sticky;
+    bottom: 0;
+    min-height: 70px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 0.3em;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+}
+
+@media print {
+  .settings-open-btn {
+    display: none !important;
+  }
+}

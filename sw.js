@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'ziwei-pwa-';
-const CACHE_NAME = 'ziwei-pwa-v5';
+const CACHE_NAME = 'ziwei-pwa-v6';
 const ASSETS = [
   './',
   './index.html',

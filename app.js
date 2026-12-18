@@ -25,8 +25,8 @@ function initLunarSelectors() {
 
 function toggleCalendarMode() {
   const isLunar = document.getElementById('calType').value === 'lunar';
-  document.getElementById('solarGroup').style.display = isLunar ? 'none' : 'inline';
-  document.getElementById('lunarGroup').style.display = isLunar ? 'inline' : 'none';
+  document.getElementById('solarGroup').style.display = isLunar ? 'none' : '';
+  document.getElementById('lunarGroup').style.display = isLunar ? '' : 'none';
 }
 
 function saveSettingsToLocal() {
@@ -123,6 +123,24 @@ document.getElementById('calType').addEventListener('change', () => {
 });
 
 document.getElementById('runBtn').addEventListener('click', runApp);
+
+// 手機版全畫面設定面板：底部「設定」掣開啟，「確定」關閉並顯示命盤結果
+const openSettingsBtn = document.getElementById('openSettingsBtn');
+const confirmSettingsBtn = document.getElementById('confirmSettingsBtn');
+function setSettingsOpen(open) {
+  document.body.classList.toggle('settings-open', open);
+  openSettingsBtn.setAttribute('aria-expanded', String(open));
+}
+openSettingsBtn.addEventListener('click', () => setSettingsOpen(true));
+confirmSettingsBtn.addEventListener('click', () => {
+  runApp();
+  setSettingsOpen(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('settings-open')) {
+    setSettingsOpen(false);
+  }
+});
 
 // 完整重置所有選項（包含時辰與性別）為預設今天
 document.getElementById('resetTodayBtn').addEventListener('click', () => {
