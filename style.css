@@ -1,0 +1,211 @@
+:root {
+  --bg: #f4f1ea;
+  --card: #ffffff;
+  --border: #8c7a6b;
+  --primary: #6b2d2d;
+  --self-bg: #fff3cd;
+  --sanfang-bg: #e8f4f8;
+}
+
+body {
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #2c2c2c;
+}
+
+.toolbar {
+  background: var(--card);
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 16px;
+  max-width: 920px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.toolbar input, .toolbar select, .toolbar button {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+.toolbar button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.toolbar button:hover { background: #4f1f1f; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(150px, auto));
+  gap: 2px;
+  background: var(--border);
+  border: 2px solid var(--border);
+  width: 100%;
+  max-width: 920px;
+}
+
+.palace {
+  background: var(--card);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.palace:hover { background: #faf6f0; }
+.active-self { background: var(--self-bg) !important; box-shadow: inset 0 0 0 2px #d39e00; }
+.active-sanfang { background: var(--sanfang-bg) !important; box-shadow: inset 0 0 0 1.5px #17a2b8; }
+
+.stars { display: flex; flex-wrap: wrap; gap: 4px; align-content: flex-start; min-height: 85px; }
+.star { font-size: 0.85rem; padding: 1px 3px; border-radius: 3px; }
+.major { color: #b30000; font-weight: bold; }
+.lucky { color: #1b5e20; }
+.bad { color: #555555; }
+
+.mutagen {
+  font-size: 0.72rem;
+  color: #fff;
+  padding: 0 3px;
+  border-radius: 2px;
+  margin-left: 2px;
+}
+.m-祿 { background: #28a745; }
+.m-權 { background: #dc3545; }
+.m-科 { background: #007bff; }
+.m-忌 { background: #343a40; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed #ddd;
+  padding-top: 4px;
+  font-size: 0.8rem;
+}
+
+.p-name { font-weight: bold; color: var(--primary); background: #f8ecec; padding: 1px 5px; border-radius: 3px; }
+.shen-tag { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 1px 4px; border-radius: 2px; margin-left: 3px; }
+
+.center {
+  grid-area: 2 / 2 / 4 / 4;
+  background: #fdfbf7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 16px;
+}
+
+.center h2 { margin: 0 0 8px; color: var(--primary); font-size: 1.2rem; }
+.center p { margin: 4px 0; font-size: 0.9rem; }
+.status-box { margin-top: 10px; padding: 8px 12px; background: #eee8dc; border-radius: 6px; font-size: 0.85rem; }
+
+/* 十二地支固定方位 */
+.pos-巳 { grid-area: 1 / 1; } .pos-午 { grid-area: 1 / 2; }
+.pos-未 { grid-area: 1 / 3; } .pos-申 { grid-area: 1 / 4; }
+.pos-辰 { grid-area: 2 / 1; } .pos-酉 { grid-area: 2 / 4; }
+.pos-卯 { grid-area: 3 / 1; } .pos-戌 { grid-area: 3 / 4; }
+.pos-寅 { grid-area: 4 / 1; } .pos-丑 { grid-area: 4 / 2; }
+.pos-子 { grid-area: 4 / 3; } .pos-亥 { grid-area: 4 / 4; }
+/* 星曜點擊互動與白話解說樣式 */
+.clickable-star:hover {
+  background-color: #ffe8a1;
+  text-decoration: underline;
+}
+
+.status-box {
+  width: 90%;
+  text-align: left;
+  line-height: 1.45;
+}
+
+.detail-title {
+  color: var(--primary);
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+}
+
+.detail-body {
+  font-size: 0.85rem;
+  color: #333;
+}
+
+.m-explain {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed #c8bfb0;
+  font-size: 0.82rem;
+  color: #1b5e20;
+  font-weight: bold;
+}
+/* 大限切換按鈕與大限標籤樣式 */
+.age-btn {
+  color: #555;
+  background: #f0ece3;
+  padding: 1px 5px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: 1px solid #d5cebe;
+  transition: all 0.15s;
+}
+
+.age-btn:hover {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.decadal-active {
+  border: 2px solid #0056b3;
+}
+
+.d-palace-name {
+  background: #0056b3;
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 1px 4px;
+  border-radius: 2px;
+  margin-left: 3px;
+}
+
+.dm-祿, .dm-權, .dm-科, .dm-忌 {
+  border: 1px solid #0056b3;
+  background: #e7f1ff;
+  color: #0056b3;
+  font-weight: bold;
+}
+
+.reset-btn {
+  margin-top: 6px;
+  padding: 4px 12px;
+  background: #0056b3;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.reset-btn:hover {
+  background: #003d82;
+}

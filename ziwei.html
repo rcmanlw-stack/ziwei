@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模組化紫微斗數排盤系統</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="toolbar">
+    <label>陽曆日期：</label>
+    <input type="date" id="solarDate" value="1970-04-30">
+    
+    <label>時辰：</label>
+    <select id="hourIdx">
+      <option value="0">子時 (23:00-01:00)</option>
+      <option value="1">丑時 (01:00-03:00)</option>
+      <option value="2">寅時 (03:00-05:00)</option>
+      <option value="3" selected>卯時 (05:00-07:00)</option>
+      <option value="4">辰時 (07:00-09:00)</option>
+      <option value="5">巳時 (09:00-11:00)</option>
+      <option value="6">午時 (11:00-13:00)</option>
+      <option value="7">未時 (13:00-15:00)</option>
+      <option value="8">申時 (15:00-17:00)</option>
+      <option value="9">酉時 (17:00-19:00)</option>
+      <option value="10">戌時 (19:00-21:00)</option>
+      <option value="11">亥時 (21:00-23:00)</option>
+    </select>
+
+    <label>性別：</label>
+    <select id="gender">
+      <option value="M" selected>男</option>
+      <option value="F">女</option>
+    </select>
+
+    <button id="runBtn">排盤</button>
+  </div>
+
+  <div class="grid" id="board"></div>
+
+  <!-- 依相依順序載入各獨立小檔案 -->
+  <script src="constants.js"></script>
+  <script src="calendar.js"></script>
+  <script src="engine.js"></script>
+  <script src="interpret.js"></script>
+  <script src="renderer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
