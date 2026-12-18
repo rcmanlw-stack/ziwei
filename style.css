@@ -217,3 +217,64 @@ body {
 .pos-卯 { grid-area: 3 / 1; } .pos-戌 { grid-area: 3 / 4; }
 .pos-寅 { grid-area: 4 / 1; } .pos-丑 { grid-area: 4 / 2; }
 .pos-子 { grid-area: 4 / 3; } .pos-亥 { grid-area: 4 / 4; }
+/* =====================================================================
+ * 專用列印樣式 (@media print)：隱藏操作列、強制實心格線、A4 滿版輸出
+ * ===================================================================== */
+@media print {
+  /* 隱藏底部的日期與規則設定選單，只印命盤本身 */
+  .toolbar, .reset-btn {
+    display: none !important;
+  }
+
+  /* 強制瀏覽器保留標籤與四化的背景顏色 */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html, body {
+    width: 100% !important;
+    height: 100% !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* 外框改用明顯的 2px 深色實線，並移除靠背景色撐出的 gap */
+  .grid {
+    width: 100% !important;
+    height: 98vh !important;
+    gap: 0 !important;
+    border: 2px solid #000000 !important;
+    background: #ffffff !important;
+  }
+
+  /* 每個宮位加上 1px 明顯實線邊框，並移除螢幕點擊的高亮底色（方便手寫筆記） */
+  .palace {
+    border: 1px solid #222222 !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* 中央資訊區加上 1px 實線邊框，與四周十二宮明確分隔 */
+  .center {
+    border: 1px solid #222222 !important;
+    background-color: #ffffff !important;
+  }
+
+  /* 底部宮名與干支的分隔線改為明顯實線 */
+  .footer {
+    border-top: 1px solid #555555 !important;
+  }
+
+  /* 隱藏螢幕專用的互動提示文字，讓印出來的中宮更乾淨 */
+  /* 保留中宮解說框並加上細實線邊框，方便連同批註一併列印 */
+  .status-box {
+    border: 1px solid #666666 !important;
+    background: #f9f9f9 !important;
+  }
+.misc { color: #7a6a58; font-size: clamp(0.7rem, 1.15vw, 0.92rem); }
+.bright { font-weight: normal; font-size: 0.72em; color: #888; margin-left: 1px; }
+
+}

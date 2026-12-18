@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'ziwei_app_last_settings_v1';
+const STORAGE_KEY = 'ziwei_app_last_settings_v2';
 
 function getTodayDateString() {
   const today = new Date();
@@ -8,7 +8,6 @@ function getTodayDateString() {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-// 初始化舊曆月份（正月～臘月）與日期（初一～三十）選單
 function initLunarSelectors() {
   const monthNames = ['正月','二月','三月','四月','五月','六月','七月','八月','九月','十月','冬月','臘月'];
   const dayNames = [
@@ -24,14 +23,12 @@ function initLunarSelectors() {
   dayNames.forEach((name, idx) => dSelect.add(new Option(name, idx + 1)));
 }
 
-// 切換國曆與舊曆輸入介面
 function toggleCalendarMode() {
   const isLunar = document.getElementById('calType').value === 'lunar';
   document.getElementById('solarGroup').style.display = isLunar ? 'none' : 'inline';
   document.getElementById('lunarGroup').style.display = isLunar ? 'inline' : 'none';
 }
 
-// 將目前表單設定儲存到本地記憶 (localStorage)
 function saveSettingsToLocal() {
   const settings = {
     calType: document.getElementById('calType').value,
@@ -42,22 +39,19 @@ function saveSettingsToLocal() {
     isLeapMonth: document.getElementById('isLeapMonth').checked,
     hourIdx: document.getElementById('hourIdx').value,
     gender: document.getElementById('gender').value,
+    yearRule: document.getElementById('yearRule').value,
     leapRule: document.getElementById('leapRule').value,
     lateZiRule: document.getElementById('lateZiRule').value
   };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
-  } catch (e) {
-    // 忽略無痕模式或儲存空間受限錯誤
-  }
+  } catch (e) {}
 }
 
-// 從本地記憶讀取上次設定；若無紀錄則預設當天日期
 function loadSettingsOrDefault() {
   const todayStr = getTodayDateString();
-  const todayLunar = CalendarModule.solarToLunar(todayStr);
+  const todayLunar = CalendarModule.rawSolarToLunar(new Date());
 
-  // 先填入當天作為基礎預設值
   document.getElementById('solarDate').value = todayStr;
   document.getElementById('lunarYear').value = todayLunar.lunarYear;
   document.getElementById('lunarMonth').value = todayLunar.lunarMonth;
@@ -77,17 +71,17 @@ function loadSettingsOrDefault() {
     if (typeof saved.isLeapMonth === 'boolean') document.getElementById('isLeapMonth').checked = saved.isLeapMonth;
     if (saved.hourIdx) document.getElementById('hourIdx').value = saved.hourIdx;
     if (saved.gender) document.getElementById('gender').value = saved.gender;
+    if (saved.yearRule) document.getElementById('yearRule').value = saved.yearRule;
     if (saved.leapRule) document.getElementById('leapRule').value = saved.leapRule;
     if (saved.lateZiRule) document.getElementById('lateZiRule').value = saved.lateZiRule;
-  } catch (e) {
-    // 若本地資料損毀則自動沿用當天預設值
-  }
+  } catch (e) {}
 }
 
 function runApp() {
   const calType = document.getElementById('calType').value;
   const hourIdx = parseInt(document.getElementById('hourIdx').value, 10);
   const gender = document.getElementById('gender').value;
+  const yearRule = document.getElementById('yearRule').value;
   const leapRule = document.getElementById('leapRule').value;
   const lateZiRule = document.getElementById('lateZiRule').value;
   const addOneDay = (hourIdx === 12 && lateZiRule === 'nextDay');
@@ -96,35 +90,49 @@ function runApp() {
   if (calType === 'solar') {
     const dateStr = document.getElementById('solarDate').value;
     if (!dateStr) return;
-    lunar = CalendarModule.solarToLunar(dateStr, addOneDay);
+    lunar = CalendarModule.solarToLunar(dateStr, hourIdx, addOneDay, yearRule);
   } else {
-    const lYear = parseInt(document.getElementById('lunarYear').value, 10) || 1970;
+    const lYear = parseInt(document.getElementById('lunarYear').value, 10);
+    if (!lYear || lYear < 1901 || lYear > 2099) return; // 打字輸入未滿4位數時暫不重排
     const lMonth = parseInt(document.getElementById('lunarMonth').value, 10);
     const lDay = parseInt(document.getElementById('lunarDay').value, 10);
     const isLeap = document.getElementById('isLeapMonth').checked;
-    lunar = CalendarModule.fromLunarInput(lYear, lMonth, lDay, isLeap, addOneDay);
+    lunar = CalendarModule.fromLunarInput(lYear, lMonth, lDay, isLeap, hourIdx, addOneDay, yearRule);
   }
 
-  // 每次排盤成功即自動寫入本地記憶
   saveSettingsToLocal();
 
   const chartData = ZiWeiEngine.generate(lunar, hourIdx, gender, leapRule);
   UIRenderer.render(chartData);
 }
 
-// 綁定事件
+const autoTriggerIds = [
+  'solarDate', 'lunarMonth', 'lunarDay', 'isLeapMonth',
+  'hourIdx', 'gender', 'yearRule', 'leapRule', 'lateZiRule'
+];
+autoTriggerIds.forEach(id => {
+  document.getElementById(id).addEventListener('change', runApp);
+});
+
+// 舊曆年份支援打字即時更新（滿4位有效年份即自動重排）
+document.getElementById('lunarYear').addEventListener('input', runApp);
+
 document.getElementById('calType').addEventListener('change', () => {
   toggleCalendarMode();
   runApp();
 });
-document.getElementById('runBtn').addEventListener('click', runApp);
-document.getElementById('leapRule').addEventListener('change', runApp);
-document.getElementById('lateZiRule').addEventListener('change', runApp);
 
-// 清除記憶並恢復為當天即時盤
+document.getElementById('runBtn').addEventListener('click', runApp);
+
+// 完整重置所有選項（包含時辰與性別）為預設今天
 document.getElementById('resetTodayBtn').addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
   document.getElementById('calType').value = 'solar';
+  document.getElementById('hourIdx').value = '3';
+  document.getElementById('gender').value = 'M';
+  document.getElementById('yearRule').value = 'lunarNewYear';
+  document.getElementById('leapRule').value = 'half';
+  document.getElementById('lateZiRule').value = 'nextDay';
   toggleCalendarMode();
   loadSettingsOrDefault();
   runApp();

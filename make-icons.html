@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="UTF-8"><title>一鍵生成 PWA 真實 PNG 圖示</title></head>
+<body>
+  <h3>正在自動生成並下載 3 張真實 PNG 圖示...</h3>
+  <script>
+    function createAndDownload(filename, size, isMaskable) {
+      const c = document.createElement('canvas');
+      c.width = size; c.height = size;
+      const ctx = c.getContext('2d');
+
+      // 1. 酒紅色背景
+      ctx.fillStyle = '#6b2d2d';
+      ctx.fillRect(0, 0, size, size);
+
+      // 2. 金色外框（maskable 預留安全邊距）
+      const pad = isMaskable ? size * 0.18 : size * 0.08;
+      ctx.strokeStyle = '#e6c27a';
+      ctx.lineWidth = size * 0.025;
+      ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
+
+      // 3. 中央白色「紫微」書法字
+      ctx.fillStyle = '#ffffff';
+      const fontSize = isMaskable ? Math.round(size * 0.3) : Math.round(size * 0.36);
+      ctx.font = `bold ${fontSize}px "Noto Serif TC", "Microsoft JhengHei", serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('紫微', size / 2, size / 2 + size * 0.02);
+
+      // 觸發真實 PNG 下載
+      c.toBlob((blob) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename;
+        a.click();
+      }, 'image/png');
+    }
+
+    createAndDownload('icon-192.png', 192, false);
+    setTimeout(() => createAndDownload('icon-512.png', 512, false), 300);
+    setTimeout(() => createAndDownload('icon-maskable.png', 512, true), 600);
+  </script>
+</body>
+</html>

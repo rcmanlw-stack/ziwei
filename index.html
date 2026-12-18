@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>模組化紫微斗數排盤系統</title>
+  <meta name="theme-color" content="#6b2d2d">
+  <title>紫微斗數排盤系統</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- 命盤主體移至最上方 -->
   <div class="grid" id="board"></div>
 
-  <!-- 設定區域移至命盤下方 -->
-   <!-- 設定區域 -->
-    <!-- 設定區域 -->
   <div class="toolbar">
     <label>曆法：</label>
     <select id="calType">
-      <option value="solar" selected>國曆 (陽曆)</option>
-      <option value="lunar">舊曆 (農曆)</option>
+      <option value="solar" selected>陽曆</option>
+      <option value="lunar">農曆</option>
     </select>
 
-    <!-- 國曆輸入區 -->
     <span id="solarGroup">
       <input type="date" id="solarDate">
     </span>
 
-    <!-- 舊曆輸入區 -->
     <span id="lunarGroup" style="display: none;">
-      <input type="number" id="lunarYear" min="1900" max="2100" value="1970" style="width: 68px;" title="西元年">年
+      <input type="number" id="lunarYear" min="1901" max="2099" value="1970" style="width: 68px;" title="西元年 (1901-2099)">年
       <select id="lunarMonth"></select>
       <select id="lunarDay"></select>
       <label style="font-size: 0.85rem; cursor: pointer;">
@@ -59,8 +58,13 @@
       <option value="F">女</option>
     </select>
 
-    <!-- 強制在 Flexbox 內換行 -->
     <div style="flex-basis: 100%; height: 0;"></div>
+
+    <label>換年：</label>
+    <select id="yearRule">
+      <option value="lunarNewYear" selected>正月初一 (傳統紫微)</option>
+      <option value="liChun">立春換年 (借八字口徑)</option>
+    </select>
 
     <label>閏月：</label>
     <select id="leapRule">
@@ -79,16 +83,19 @@
     <button id="resetTodayBtn" type="button" style="background-color: #6c757d;">重設今天</button>
   </div>
 
-    
-  </div>
-
-
-  <!-- 依相依順序載入各獨立小檔案 -->
   <script src="constants.js"></script>
   <script src="calendar.js"></script>
   <script src="engine.js"></script>
   <script src="interpret.js"></script>
   <script src="renderer.js"></script>
   <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
+
