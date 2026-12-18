@@ -8,9 +8,33 @@
 </head>
 <body>
 
-    <div class="toolbar">
-    <label>陽曆：</label>
-    <input type="date" id="solarDate" value="1970-04-30">
+  <!-- 命盤主體移至最上方 -->
+  <div class="grid" id="board"></div>
+
+  <!-- 設定區域移至命盤下方 -->
+   <!-- 設定區域 -->
+    <!-- 設定區域 -->
+  <div class="toolbar">
+    <label>曆法：</label>
+    <select id="calType">
+      <option value="solar" selected>國曆 (陽曆)</option>
+      <option value="lunar">舊曆 (農曆)</option>
+    </select>
+
+    <!-- 國曆輸入區 -->
+    <span id="solarGroup">
+      <input type="date" id="solarDate">
+    </span>
+
+    <!-- 舊曆輸入區 -->
+    <span id="lunarGroup" style="display: none;">
+      <input type="number" id="lunarYear" min="1900" max="2100" value="1970" style="width: 68px;" title="西元年">年
+      <select id="lunarMonth"></select>
+      <select id="lunarDay"></select>
+      <label style="font-size: 0.85rem; cursor: pointer;">
+        <input type="checkbox" id="isLeapMonth">閏月
+      </label>
+    </span>
     
     <label>時辰：</label>
     <select id="hourIdx">
@@ -35,7 +59,9 @@
       <option value="F">女</option>
     </select>
 
-    <!-- 新增：流派規則自訂選單 -->
+    <!-- 強制在 Flexbox 內換行 -->
+    <div style="flex-basis: 100%; height: 0;"></div>
+
     <label>閏月：</label>
     <select id="leapRule">
       <option value="half" selected>15日後算下月</option>
@@ -50,10 +76,12 @@
     </select>
 
     <button id="runBtn">排盤</button>
+    <button id="resetTodayBtn" type="button" style="background-color: #6c757d;">重設今天</button>
   </div>
 
+    
+  </div>
 
-  <div class="grid" id="board"></div>
 
   <!-- 依相依順序載入各獨立小檔案 -->
   <script src="constants.js"></script>

@@ -15,7 +15,6 @@ const CalendarModule = {
     return map[clean] || 1;
   },
 
-  // 新增 addOneDay 參數處理晚子時跨日
   solarToLunar(dateStr, addOneDay = false) {
     const [y, m, d] = dateStr.split('-').map(Number);
     const date = new Date(y, m - 1, d, 12, 0, 0);
@@ -45,6 +44,41 @@ const CalendarModule = {
       lunarYear,
       lunarMonth,
       lunarDay,
+      isLeap,
+      yearStemIdx,
+      yearBranchIdx,
+      yearGanZhi: Constants.STEMS[yearStemIdx] + Constants.BRANCHES[yearBranchIdx]
+    };
+  },
+
+  // 新增：直接由使用者輸入的舊曆（農曆）建立排盤資料
+  fromLunarInput(lunarYear, lunarMonth, lunarDay, isLeap, addOneDay = false) {
+    let finalDay = lunarDay;
+    let finalMonth = lunarMonth;
+    let finalYear = lunarYear;
+
+    // 晚子時換日簡易進位（預設農曆每月最多30日）
+    if (addOneDay) {
+      finalDay += 1;
+      if (finalDay > 30) {
+        finalDay = 1;
+        finalMonth += 1;
+        if (finalMonth > 12) {
+          finalMonth = 1;
+          finalYear += 1;
+        }
+      }
+    }
+
+    const yearStemIdx = ((finalYear - 4) % 10 + 10) % 10;
+    const yearBranchIdx = ((finalYear - 4) % 12 + 12) % 12;
+
+    return {
+      solarDate: '舊曆直接起盤',
+      isNextDayApplied: addOneDay,
+      lunarYear: finalYear,
+      lunarMonth: finalMonth,
+      lunarDay: finalDay,
       isLeap,
       yearStemIdx,
       yearBranchIdx,
