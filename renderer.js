@@ -96,6 +96,8 @@ const UIRenderer = {
 
       cell.innerHTML = `
         <div class="stars">${starsHtml || '<span style="color:#aaa;font-size:0.8rem;">(無星曜)</span>'}</div>
+        <div class="shensha">${p.changSheng}・${p.boShi}・${p.taiSui}</div>
+        <div class="xiaoxian">小限 ${p.xiaoAges.join(' ')}</div>
         <div class="footer">
           <div><span class="p-name">${p.name}</span>${shenTag}${dNameTag}</div>
           <span class="age-btn" title="點擊切換至此大限">${p.ageRange}歲</span>

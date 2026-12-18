@@ -195,3 +195,17 @@ document.querySelectorAll('.zoom-out-btn').forEach(b => b.addEventListener('clic
   if (zoomIdx > 0) { zoomIdx--; applyZoom(); }
 }));
 applyZoom();
+
+
+// 簡單版 / 詳細版切換：詳細版顯示小限、十二神與全部雜曜
+const detailLevelSelect = document.getElementById('detailLevel');
+function applyDetailLevel() {
+  document.body.classList.toggle('detailed', detailLevelSelect.value === 'detailed');
+  try { localStorage.setItem('ziwei_detail_level', detailLevelSelect.value); } catch (e) {}
+}
+try {
+  const savedDetail = localStorage.getItem('ziwei_detail_level');
+  if (savedDetail === 'detailed' || savedDetail === 'simple') detailLevelSelect.value = savedDetail;
+} catch (e) {}
+detailLevelSelect.addEventListener('change', applyDetailLevel);
+applyDetailLevel();

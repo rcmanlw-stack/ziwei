@@ -55,10 +55,14 @@ const ZiWeiEngine = {
     add(tianfuIdx + 6, '七殺', 'major');add(tianfuIdx + 10, '破軍', 'major');
 
     // 5. 安六吉星、祿存、天馬
-    add(4 + (effectiveMonth - 1), '左輔', 'lucky');
-    add(10 - (effectiveMonth - 1), '右弼', 'lucky');
-    add(10 - hourIdx, '文昌', 'lucky');
-    add(4 + hourIdx, '文曲', 'lucky');
+    const zuoFuIdx = 4 + (effectiveMonth - 1);
+    const youBiIdx = 10 - (effectiveMonth - 1);
+    const wenChangIdx = 10 - hourIdx;
+    const wenQuIdx = 4 + hourIdx;
+    add(zuoFuIdx, '左輔', 'lucky');
+    add(youBiIdx, '右弼', 'lucky');
+    add(wenChangIdx, '文昌', 'lucky');
+    add(wenQuIdx, '文曲', 'lucky');
     add(Constants.KUI_MAP[yearStemIdx], '天魁', 'lucky');
     add(Constants.YUE_MAP[yearStemIdx], '天鉞', 'lucky');
 
@@ -88,6 +92,38 @@ const ZiWeiEngine = {
     add(6 - yearBranchIdx, '天哭', 'misc');                // 午起子逆行
     add(6 + yearBranchIdx, '天虛', 'misc');                // 午起子順行
 
+    // 7b. 補全其餘常用雜曜
+    add([4,1,10,7,4,1,10,7,4,1,10,7][yearBranchIdx], '華蓋', 'misc-extra');
+    add([9,6,3,0,9,6,3,0,9,6,3,0][yearBranchIdx], '咸池', 'misc-extra');
+    add([5,1,9,5,1,9,5,1,9,5,1,9][yearBranchIdx], '破碎', 'misc-extra');
+    add(mingIdx + yearBranchIdx, '天才', 'misc-extra');          // 命宮起子順行至年支
+    add(shenIdx + yearBranchIdx, '天壽', 'misc-extra');          // 身宮起子順行至年支
+    add(zuoFuIdx + lunarDay - 1, '三台', 'misc-extra');          // 左輔宮起初一順行至生日
+    add(youBiIdx - (lunarDay - 1), '八座', 'misc-extra');        // 右弼宮起初一逆行至生日
+    add(wenChangIdx + lunarDay - 2, '恩光', 'misc-extra');       // 文昌宮起初一順行至生日退一步
+    add(wenQuIdx + lunarDay - 2, '天貴', 'misc-extra');          // 文曲宮起初一順行至生日退一步
+    add([7,4,5,2,3,9,11,9,10,6][yearStemIdx], '天官', 'misc-extra');
+    add([9,8,0,11,3,2,6,5,6,5][yearStemIdx], '天福', 'misc-extra');
+    add([5,6,0,5,6,8,2,6,9,11][yearStemIdx], '天廚', 'misc-extra');
+    add(mingIdx - 7, '天傷', 'misc-extra');                      // 固定在交友宮
+    add(mingIdx - 5, '天使', 'misc-extra');                      // 固定在疾厄宮
+    add([2,0,10,8,6,4,2,0,10,8,6,4][effectiveMonth - 1], '陰煞', 'misc-extra');
+    add(8 + (effectiveMonth - 1), '解神', 'misc-extra');         // 申起正月順行
+    add([10,5,4,2,7,3,11,7,2,6,10,2][effectiveMonth - 1], '天月', 'misc-extra');
+    add([5,8,2,11][(effectiveMonth - 1) % 4], '天巫', 'misc-extra');
+    add(yearBranchIdx + 1, '天空', 'misc-extra');
+    add([8,9,10,5,6,7,2,3,4,11,0,1][yearBranchIdx], '蜚廉', 'misc-extra');
+    // 截路空亡（依年干）：甲己申酉、乙庚午未、丙辛辰巳、丁壬寅卯、戊癸子丑
+    const jiePair = [[8,9],[6,7],[4,5],[2,3],[0,1]][yearStemIdx % 5];
+    add(jiePair[0], '空亡', 'misc-extra');
+    add(jiePair[1], '截路', 'misc-extra');
+    // 旬中空亡（依年干支所在旬）
+    let ganzhiIdx = 0;
+    while (ganzhiIdx % 10 !== yearStemIdx || ganzhiIdx % 12 !== yearBranchIdx) ganzhiIdx++;
+    const xunStartBranch = (ganzhiIdx - (ganzhiIdx % 10)) % 12;
+    add(xunStartBranch + 10, '旬空', 'misc-extra');
+    add(xunStartBranch + 11, '旬空', 'misc-extra');
+
     // 8. 標記生年四化
     const yearStemChar = Constants.STEMS[yearStemIdx];
     const mutagenStars = Constants.MUTAGENS[yearStemChar];
@@ -106,6 +142,18 @@ const ZiWeiEngine = {
       const step = isClockwise ? this.mod12(idx - mingIdx) : this.mod12(mingIdx - idx);
       const ageStart = ju + step * 10;
 
+      // 小限：寅午戌人起辰、申子辰起戌、巳酉丑起未、亥卯未起丑；男順女逆，虛歲1起
+      const xiaoStart = this.mod12(10 - 3 * yearBranchIdx);
+      const xiaoStep = gender === 'M' ? this.mod12(idx - xiaoStart) : this.mod12(xiaoStart - idx);
+      const xiaoAges = Array.from({ length: 7 }, (_, k) => xiaoStep + 1 + k * 12);
+      // 長生十二神：依五行局起長生，陽男陰女順行
+      const changShengStart = { 2: 8, 3: 11, 4: 5, 5: 8, 6: 2 }[ju];
+      const csStep = isClockwise ? this.mod12(idx - changShengStart) : this.mod12(changShengStart - idx);
+      // 博士十二神：博士起祿存宮，陽男陰女順行
+      const bsStep = isClockwise ? this.mod12(idx - luIdx) : this.mod12(luIdx - idx);
+      // 太歲十二神：歲建起年支，順行
+      const tsStep = this.mod12(idx - yearBranchIdx);
+
       return {
         branchIdx: idx,
         branch,
@@ -113,6 +161,10 @@ const ZiWeiEngine = {
         name: Constants.PALACES[palaceOrder],
         isShen: idx === shenIdx,
         ageRange: `${ageStart}-${ageStart + 9}`,
+        xiaoAges,
+        changSheng: Constants.CHANG_SHENG[csStep],
+        boShi: Constants.BO_SHI[bsStep],
+        taiSui: Constants.TAI_SUI[tsStep],
         stars: stars[idx]
       };
     });

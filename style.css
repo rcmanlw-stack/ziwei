@@ -496,3 +496,25 @@ body {
     transform: none !important;
   }
 }
+
+/* 十二神與小限小字 */
+.shensha {
+  font-size: clamp(0.6rem, 0.95vw, 0.78rem);
+  color: #8a7a68;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.xiaoxian {
+  font-size: clamp(0.58rem, 0.9vw, 0.74rem);
+  color: #a08b74;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* 簡單版隱藏詳細內容（小限、十二神、額外雜曜） */
+.misc-extra { color: #7a6a58; font-size: clamp(0.7rem, 1.15vw, 0.92rem); }
+body:not(.detailed) .misc-extra,
+body:not(.detailed) .shensha,
+body:not(.detailed) .xiaoxian {
+  display: none;
+}
