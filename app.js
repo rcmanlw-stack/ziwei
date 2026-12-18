@@ -172,12 +172,18 @@ try {
   if (savedZoom >= 0 && savedZoom < ZOOM_LEVELS.length) zoomIdx = savedZoom;
 } catch (e) {}
 function applyZoom() {
+  const wrap = document.getElementById('boardWrap');
   const board = document.getElementById('board');
+  // 記住目前畫面中心在命盤中的相對位置，放大/縮小後保持中心不動
+  const cx = wrap.scrollWidth ? (wrap.scrollLeft + wrap.clientWidth / 2) / wrap.scrollWidth : 0.5;
+  const cy = wrap.scrollHeight ? (wrap.scrollTop + wrap.clientHeight / 2) / wrap.scrollHeight : 0.5;
   const scale = ZOOM_LEVELS[zoomIdx];
-  board.style.zoom = scale;
-  // zoom 會壓縮版面尺寸，同時把寬高按倍率放大，命盤才會真的變大並可捲動
-  board.style.width = (scale * 100) + '%';
-  board.style.height = (scale * 100) + '%';
+  // 用 transform 放大（各瀏覽器一致），寬高維持 100%，放大後超出部分可捲動
+  board.style.transform = 'scale(' + scale + ')';
+  board.style.width = '100%';
+  board.style.height = '100%';
+  wrap.scrollLeft = cx * wrap.scrollWidth - wrap.clientWidth / 2;
+  wrap.scrollTop = cy * wrap.scrollHeight - wrap.clientHeight / 2;
   document.querySelectorAll('.zoom-in-btn').forEach(b => { b.disabled = zoomIdx >= ZOOM_LEVELS.length - 1; });
   document.querySelectorAll('.zoom-out-btn').forEach(b => { b.disabled = zoomIdx <= 0; });
   try { localStorage.setItem('ziwei_zoom_idx', String(zoomIdx)); } catch (e) {}

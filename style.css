@@ -445,6 +445,7 @@ body {
 .board-wrap .grid {
   height: 100%;
   min-height: 100%;
+  transform-origin: 0 0;
 }
 .bottom-bar {
   display: none;
@@ -492,6 +493,6 @@ body {
     overflow: visible;
   }
   .board-wrap .grid {
-    zoom: 1 !important;
+    transform: none !important;
   }
 }
